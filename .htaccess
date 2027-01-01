@@ -1,0 +1,14 @@
+# لا تعرض ملفات git أو أي ملف مخفي
+RedirectMatch 404 /\.(?!well-known)
+RedirectMatch 404 ^/README\.md$
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(webp|png|jpg|woff2)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.(html|css|js)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
